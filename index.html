@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarRadar.io — Find Your Next Car Deal, Anywhere in Europe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0F2E5F;
+      --navy-mid: #1B4080;
+      --blue: #2563EB;
+      --orange: #F97316;
+      --orange-light: #FFF7ED;
+      --green: #22C55E;
+      --red: #EF4444;
+      --bg: #F0F4FF;
+      --white: #ffffff;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --radius: 16px;
+      --shadow: 0 4px 24px rgba(15,46,95,0.08);
+      --shadow-lg: 0 8px 48px rgba(15,46,95,0.14);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.93); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%; height: 68px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-mark {
+      width: 38px; height: 38px; background: var(--navy);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .logo-text { font-weight: 900; font-size: 1.25rem; color: var(--navy); letter-spacing: -0.02em; }
+    .logo-text span { color: var(--orange); }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .btn-nav {
+      background: var(--orange); color: white; border: none;
+      border-radius: 10px; padding: 9px 22px;
+      font-size: 0.9rem; font-weight: 700; cursor: pointer;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .btn-nav:hover { background: #ea6c10; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 110px 5% 70px;
+      background: linear-gradient(150deg, #EEF3FF 0%, #FFF8F2 55%, #F0F7FF 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero-blob-1 {
+      position: absolute; top: -80px; right: 5%;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(249,115,22,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-blob-2 {
+      position: absolute; bottom: -100px; left: 0;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center; position: relative; z-index: 1;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: white; border: 1px solid var(--border);
+      border-radius: 100px; padding: 6px 16px;
+      font-size: 0.82rem; font-weight: 600; color: var(--navy);
+      margin-bottom: 24px; box-shadow: var(--shadow);
+    }
+    .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(1.4)} }
+    h1 {
+      font-size: clamp(2rem, 3.8vw, 3.2rem); font-weight: 900;
+      line-height: 1.12; color: var(--navy); margin-bottom: 20px; letter-spacing: -0.02em;
+    }
+    h1 em { font-style: normal; color: var(--orange); }
+    .hero-sub { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 36px; max-width: 510px; }
+    .hero-form {
+      display: flex; gap: 8px;
+      background: white; border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 6px 6px 6px 18px;
+      box-shadow: var(--shadow-lg); max-width: 490px;
+    }
+    .hero-form input {
+      flex: 1; border: none; outline: none;
+      font-size: 0.95rem; font-family: 'Inter', sans-serif; background: transparent; color: var(--text);
+    }
+    .hero-form input::placeholder { color: var(--text-muted); }
+    .btn-cta {
+      background: var(--orange); color: white; border: none;
+      border-radius: 10px; padding: 12px 22px;
+      font-size: 0.9rem; font-weight: 700; cursor: pointer;
+      white-space: nowrap; transition: all 0.2s; font-family: 'Inter', sans-serif;
+    }
+    .btn-cta:hover { background: #ea6c10; transform: translateY(-1px); }
+    .hero-note { margin-top: 14px; font-size: 0.8rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+    .stat-row { display: flex; gap: 28px; margin-top: 40px; }
+    .stat { }
+    .stat-num { font-size: 1.5rem; font-weight: 900; color: var(--navy); }
+    .stat-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Hero visual */
+    .hero-visual { display: flex; flex-direction: column; gap: 12px; }
+    .card {
+      background: white; border-radius: 14px; padding: 18px 20px;
+      box-shadow: var(--shadow); border: 1px solid var(--border);
+    }
+    .card-anim-1 { animation: float 3.5s ease-in-out infinite; }
+    .card-anim-2 { animation: float 3.5s ease-in-out infinite; animation-delay: .6s; margin-left: 24px; }
+    .card-anim-3 { animation: float 3.5s ease-in-out infinite; animation-delay: 1.2s; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+    .car-name { font-weight: 800; font-size: 0.95rem; color: var(--navy); }
+    .car-meta { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+    .platform-tag {
+      font-size: 0.7rem; font-weight: 700; background: var(--bg);
+      padding: 3px 9px; border-radius: 6px; color: var(--navy); white-space: nowrap;
+    }
+    .card-bottom { display: flex; justify-content: space-between; align-items: center; }
+    .car-price { font-size: 1.35rem; font-weight: 900; color: var(--navy); }
+    .deal-badge {
+      font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 7px;
+    }
+    .deal-good { background: #DCFCE7; color: #16A34A; }
+    .deal-bad { background: #FEE2E2; color: #DC2626; }
+    .alert-card {
+      background: linear-gradient(135deg, #EFF6FF, #F0FDF4);
+      border: 1px solid #BFDBFE; border-radius: 12px;
+      padding: 14px 16px; display: flex; align-items: center; gap: 12px;
+    }
+    .alert-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .alert-body { font-size: 0.82rem; color: var(--navy); line-height: 1.5; }
+    .alert-body strong { font-weight: 800; }
+
+    /* Calc preview card */
+    .calc-card { background: white; border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+    .calc-title { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+    .calc-row { display: flex; justify-content: space-between; font-size: 0.82rem; padding: 4px 0; border-bottom: 1px solid var(--border); color: var(--text-muted); }
+    .calc-row:last-of-type { border: none; }
+    .calc-total { display: flex; justify-content: space-between; font-size: 0.95rem; font-weight: 800; color: var(--navy); margin-top: 10px; padding-top: 10px; border-top: 2px solid var(--navy); }
+
+    /* ── SECTIONS ── */
+    section { padding: 90px 5%; }
+    .inner { max-width: 1200px; margin: 0 auto; }
+    .label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--orange); margin-bottom: 12px; }
+    .title { font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 900; color: var(--navy); margin-bottom: 16px; line-height: 1.15; letter-spacing: -0.02em; }
+    .sub { font-size: 1rem; color: var(--text-muted); max-width: 560px; margin-bottom: 56px; }
+
+    /* ── PROBLEM ── */
+    .problem { background: var(--navy); }
+    .problem .title { color: white; }
+    .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .prob-card {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius); padding: 28px;
+    }
+    .prob-icon { font-size: 2rem; margin-bottom: 14px; }
+    .prob-card h3 { font-size: 1rem; font-weight: 800; color: white; margin-bottom: 8px; }
+    .prob-card p { font-size: 0.86rem; color: rgba(255,255,255,0.5); line-height: 1.65; }
+
+    /* ── FEATURES ── */
+    .features { background: white; }
+    .feat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .feat-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 32px; transition: all .25s;
+    }
+    .feat-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+    .feat-card.highlight { background: var(--navy); border-color: var(--navy); }
+    .feat-icon {
+      width: 50px; height: 50px; border-radius: 13px;
+      background: var(--navy); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 18px;
+    }
+    .feat-card.highlight .feat-icon { background: var(--orange); }
+    .feat-card h3 { font-size: 1.05rem; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+    .feat-card.highlight h3 { color: white; }
+    .feat-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.65; }
+    .feat-card.highlight p { color: rgba(255,255,255,0.65); }
+    .feat-tag {
+      display: inline-block; margin-top: 14px;
+      background: var(--orange-light); color: var(--orange);
+      font-size: 0.73rem; font-weight: 700; padding: 4px 10px; border-radius: 6px;
+    }
+    .feat-card.highlight .feat-tag { background: rgba(249,115,22,0.2); color: #FED7AA; }
+
+    /* ── HOW ── */
+    .how { background: var(--bg); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; text-align: center; }
+    .step-num {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--navy); color: white;
+      font-size: 1.2rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .step-emoji { font-size: 2.2rem; margin-bottom: 14px; }
+    .step h3 { font-size: 1rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+    .step p { font-size: 0.86rem; color: var(--text-muted); }
+
+    /* ── PLATFORMS ── */
+    .platforms { background: white; }
+    .plat-grid { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .plat-chip {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 12px 20px;
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 0.9rem; color: var(--navy);
+      transition: all .2s;
+    }
+    .plat-chip:hover { border-color: var(--orange); box-shadow: var(--shadow); }
+    .plat-flag { font-size: 1.2rem; }
+
+    /* ── CALCULATOR SECTION ── */
+    .calc-section { background: var(--navy); }
+    .calc-section .title { color: white; }
+    .calc-section .sub { color: rgba(255,255,255,0.6); }
+    .calc-demo {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center;
+    }
+    .calc-ui {
+      background: white; border-radius: 20px; padding: 32px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .calc-ui-title { font-weight: 800; font-size: 1rem; color: var(--navy); margin-bottom: 20px; }
+    .calc-select-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-bottom: 16px; }
+    .calc-select {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 10px; padding: 10px 14px;
+      font-size: 0.88rem; font-weight: 600; color: var(--navy);
+    }
+    .calc-arrow { font-size: 1.2rem; text-align: center; color: var(--orange); font-weight: 900; }
+    .calc-input {
+      width: 100%; background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 10px; padding: 10px 14px; margin-bottom: 16px;
+      font-size: 0.88rem; color: var(--navy); font-family: 'Inter', sans-serif;
+    }
+    .calc-result { background: var(--bg); border-radius: 12px; padding: 18px; }
+    .calc-res-row { display: flex; justify-content: space-between; font-size: 0.84rem; padding: 5px 0; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+    .calc-res-row:last-of-type { border: none; }
+    .calc-res-total { display: flex; justify-content: space-between; font-weight: 900; font-size: 1rem; color: var(--navy); margin-top: 10px; padding-top: 10px; border-top: 2px solid var(--navy); }
+    .calc-info { color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.8; }
+    .calc-info li { margin-bottom: 8px; list-style: none; display: flex; align-items: flex-start; gap: 10px; }
+    .calc-info li::before { content: '✓'; color: var(--orange); font-weight: 800; flex-shrink: 0; }
+
+    /* ── PRICING ── */
+    .pricing { background: var(--bg); }
+    .price-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .price-card {
+      background: white; border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 28px; position: relative; transition: all .25s;
+    }
+    .price-card:hover { box-shadow: var(--shadow-lg); }
+    .price-card.featured { border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange), var(--shadow-lg); }
+    .pop-badge {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: var(--orange); color: white;
+      font-size: 0.72rem; font-weight: 800; padding: 3px 14px; border-radius: 100px; white-space: nowrap;
+    }
+    .price-tier { font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 6px; }
+    .price-amt { font-size: 2.1rem; font-weight: 900; color: var(--navy); line-height: 1; margin-bottom: 4px; }
+    .price-amt span { font-size: 0.9rem; font-weight: 500; color: var(--text-muted); }
+    .price-desc { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 20px; }
+    .price-div { height: 1px; background: var(--border); margin-bottom: 18px; }
+    .price-feats { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+    .price-feats li { font-size: 0.83rem; color: var(--text); display: flex; align-items: flex-start; gap: 8px; }
+    .price-feats li::before { content: '✓'; color: var(--green); font-weight: 800; flex-shrink: 0; }
+    .price-feats li.no::before { content: '✕'; color: var(--border); }
+    .price-feats li.no { color: var(--text-muted); }
+    .btn-price {
+      width: 100%; padding: 12px; border-radius: 10px; font-size: 0.9rem; font-weight: 700;
+      cursor: pointer; border: 1.5px solid var(--navy); color: var(--navy);
+      background: transparent; transition: all .2s; font-family: 'Inter', sans-serif;
+    }
+    .btn-price:hover { background: var(--navy); color: white; }
+    .btn-price.primary { background: var(--orange); border-color: var(--orange); color: white; }
+    .btn-price.primary:hover { background: #ea6c10; }
+
+    /* ── FINAL CTA ── */
+    .cta {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      text-align: center; padding: 110px 5%;
+    }
+    .cta h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 900; color: white; margin-bottom: 14px; letter-spacing: -0.02em; }
+    .cta p { font-size: 1rem; color: rgba(255,255,255,0.6); margin-bottom: 40px; }
+    .cta-form {
+      display: flex; gap: 8px; max-width: 440px; margin: 0 auto;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 14px; padding: 6px 6px 6px 18px;
+    }
+    .cta-form input {
+      flex: 1; border: none; outline: none; background: transparent;
+      color: white; font-size: 0.93rem; font-family: 'Inter', sans-serif;
+    }
+    .cta-form input::placeholder { color: rgba(255,255,255,0.4); }
+    .cta-note { margin-top: 14px; font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy); border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 28px 5%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .foot-logo { font-weight: 900; color: white; font-size: 1rem; }
+    .foot-logo span { color: var(--orange); }
+    footer p { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+
+    /* ── SUCCESS ── */
+    .success-msg {
+      display: none; background: #DCFCE7; border: 1px solid #86EFAC;
+      border-radius: 10px; padding: 12px 20px;
+      color: #15803D; font-weight: 600; font-size: 0.88rem;
+      margin-top: 12px; max-width: 490px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-inner, .calc-demo { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .problem-grid, .feat-grid, .steps { grid-template-columns: 1fr; }
+      .price-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .price-grid { grid-template-columns: 1fr; }
+      .stat-row { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="logo-mark">📡</div>
+    <div class="logo-text">CarRadar<span>.io</span></div>
+  </a>
+  <div class="nav-right">
+    <a class="btn-nav" href="#waitlist">Join Waitlist</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob-1"></div>
+  <div class="hero-blob-2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">
+        <div class="pulse"></div>
+        Launching soon — join the waitlist
+      </div>
+      <h1>Find Your Next <em>Car Deal</em> — Anywhere in Europe</h1>
+      <p class="hero-sub">CarRadar monitors 13+ car platforms across Europe and alerts you the moment your target car appears — with a deal score and a full import cost calculator for any two countries.</p>
+      <div class="hero-form">
+        <input type="email" id="hero-email" placeholder="Your email address" />
+        <button class="btn-cta" onclick="submitWaitlist('hero-email','hero-success')">Get Early Access</button>
+      </div>
+      <div class="success-msg" id="hero-success">🎉 You're on the list! We'll email you when we launch.</div>
+      <p class="hero-note">✓ Free to join &nbsp;·&nbsp; No credit card &nbsp;·&nbsp; Early access discount</p>
+      <div class="stat-row">
+        <div class="stat"><div class="stat-num">13+</div><div class="stat-label">Platforms monitored</div></div>
+        <div class="stat"><div class="stat-num">27+</div><div class="stat-label">Countries in calculator</div></div>
+        <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Always scanning</div></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="card card-anim-1">
+        <div class="card-header">
+          <div><div class="car-name">BMW 320d xDrive</div><div class="car-meta">2020 · 87,000 km · Diesel · Auto</div></div>
+          <div class="platform-tag">🇩🇪 Mobile.de</div>
+        </div>
+        <div class="card-bottom">
+          <div class="car-price">€18,500</div>
+          <div class="deal-badge deal-good">↓ 22% below market</div>
+        </div>
+      </div>
+
+      <div class="calc-card card-anim-2">
+        <div class="calc-title">🧮 Import to Bulgaria</div>
+        <div class="calc-row"><span>Car price</span><span>€18,500</span></div>
+        <div class="calc-row"><span>Transport DE → BG</span><span>€420</span></div>
+        <div class="calc-row"><span>Registration fee</span><span>€95</span></div>
+        <div class="calc-row"><span>Road tax (annual)</span><span>€180</span></div>
+        <div class="calc-row"><span>Technical inspection</span><span>€40</span></div>
+        <div class="calc-total"><span>Total landed cost</span><span>€19,235</span></div>
+      </div>
+
+      <div class="alert-card card-anim-3">
+        <div class="alert-icon">🔔</div>
+        <div class="alert-body"><strong>New match — VW Tiguan 2021</strong><br/>€21,900 on AutoScout24 · 17% below market average</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="inner">
+    <div class="label" style="color:var(--orange)">The Problem</div>
+    <h2 class="title">Buying a car across borders is a nightmare</h2>
+    <div class="problem-grid">
+      <div class="prob-card">
+        <div class="prob-icon">😤</div>
+        <h3>Too many platforms to check</h3>
+        <p>Mobile.de, AutoScout24, LeBonCoin, Marktplaats, AutoTrader — checking all of them manually every day wastes hours and you still miss the best deals.</p>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon">⚡</div>
+        <h3>Good deals are gone in hours</h3>
+        <p>Underpriced cars get snapped up fast — often within the first few hours. If you're not there the moment it's listed, someone else is.</p>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon">🤯</div>
+        <h3>Hidden import costs kill the deal</h3>
+        <p>A car that looks cheap in Germany can cost far more once you add transport, registration, road tax, and inspection in your country. Nobody tells you upfront.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="inner">
+    <div class="label">Features</div>
+    <h2 class="title">Everything you need to buy smarter</h2>
+    <p class="sub">The tools professional car importers use — now available to everyone, in one platform.</p>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon">🔔</div>
+        <h3>Instant Alerts</h3>
+        <p>The moment a car matching your search appears on any of the 13 monitored platforms, you get an email. No delays — you're always first.</p>
+      </div>
+      <div class="feat-card highlight">
+        <div class="feat-icon">🧮</div>
+        <h3>Universal Import Calculator</h3>
+        <p>Select any source and destination country. Paste a listing URL. Get the full landed cost instantly — transport, customs, registration, road tax, inspection. For every EU country and the UK.</p>
+        <span class="feat-tag">🌍 Unique — no competitor offers this</span>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📊</div>
+        <h3>Deal Score</h3>
+        <p>Every listing is automatically rated against real market data. See if a car is 20% below average or overpriced before you even click through.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📌</div>
+        <h3>Watchlist & Price Drops</h3>
+        <p>Save specific listings you're interested in. Get notified the moment the price drops or the car is sold — so you never miss your window.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="inner">
+    <div class="label">How It Works</div>
+    <h2 class="title">Set up in 2 minutes. Let it run.</h2>
+    <p class="sub">No technical knowledge needed. Tell us what you want and we handle the rest.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-emoji">🎯</div>
+        <h3>Set Your Search</h3>
+        <p>Choose make, model, year, price range, mileage, and which countries and platforms to monitor.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-emoji">📡</div>
+        <h3>CarRadar Scans 24/7</h3>
+        <p>We continuously monitor 13 platforms across Europe — nights, weekends, every hour of the day.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-emoji">🏆</div>
+        <h3>You Get the Deal</h3>
+        <p>Instant alert with deal score the moment a match appears. Use the import calculator to see the true cost — then call the seller first.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="platforms">
+  <div class="inner" style="text-align:center">
+    <div class="label">Coverage</div>
+    <h2 class="title">13 platforms. One search.</h2>
+    <p class="sub" style="margin:0 auto 48px">From Bulgarian classifieds to German car markets to French listings — all in one place.</p>
+    <div class="plat-grid">
+      <div class="plat-chip"><span class="plat-flag">🇧🇬</span> mobile.bg</div>
+      <div class="plat-chip"><span class="plat-flag">🇧🇬</span> cars.bg</div>
+      <div class="plat-chip"><span class="plat-flag">🇧🇬</span> OLX Bulgaria</div>
+      <div class="plat-chip"><span class="plat-flag">🇩🇪</span> Mobile.de</div>
+      <div class="plat-chip"><span class="plat-flag">🌍</span> AutoScout24</div>
+      <div class="plat-chip"><span class="plat-flag">🇳🇱</span> Marktplaats</div>
+      <div class="plat-chip"><span class="plat-flag">🇫🇷</span> LeBonCoin</div>
+      <div class="plat-chip"><span class="plat-flag">🇬🇧</span> AutoTrader</div>
+      <div class="plat-chip"><span class="plat-flag">🇮🇹</span> Subito.it</div>
+      <div class="plat-chip"><span class="plat-flag">🇦🇹</span> Willhaben</div>
+      <div class="plat-chip"><span class="plat-flag">🇵🇱</span> Otomoto</div>
+      <div class="plat-chip"><span class="plat-flag">🇸🇪</span> Blocket</div>
+      <div class="plat-chip"><span class="plat-flag">🇷🇴</span> Autovit</div>
+    </div>
+    <p style="margin-top:24px;font-size:0.82rem;color:var(--text-muted)">+ USA & Japan platforms coming in v1.1</p>
+  </div>
+</section>
+
+<!-- CALCULATOR SECTION -->
+<section class="calc-section">
+  <div class="inner">
+    <div class="label" style="color:var(--orange)">Import Calculator</div>
+    <h2 class="title">Know the real cost before you buy</h2>
+    <p class="sub">The only tool that calculates the full import cost between any two European countries — instantly.</p>
+    <div class="calc-demo">
+      <div class="calc-ui">
+        <div class="calc-ui-title">🧮 Import Cost Calculator</div>
+        <div class="calc-select-row">
+          <div class="calc-select">🇩🇪 Germany</div>
+          <div class="calc-arrow">→</div>
+          <div class="calc-select">🇧🇬 Bulgaria</div>
+        </div>
+        <input class="calc-input" value="https://mobile.de/listing/bmw-320d-2020..." readonly />
+        <div class="calc-result">
+          <div class="calc-res-row"><span>Car price</span><span>€18,500</span></div>
+          <div class="calc-res-row"><span>Transport</span><span>€420</span></div>
+          <div class="calc-res-row"><span>Customs duty (EU→EU)</span><span>€0</span></div>
+          <div class="calc-res-row"><span>VAT</span><span>€0</span></div>
+          <div class="calc-res-row"><span>Registration</span><span>€95</span></div>
+          <div class="calc-res-row"><span>Road tax (annual)</span><span>€180</span></div>
+          <div class="calc-res-row"><span>Technical inspection</span><span>€40</span></div>
+          <div class="calc-res-total"><span>Total landed cost</span><span>€19,235</span></div>
+        </div>
+      </div>
+      <ul class="calc-info">
+        <li>Works for all 27 EU countries + UK</li>
+        <li>Customs duty automatically calculated (0% within EU, 6.5% for non-EU imports)</li>
+        <li>VAT rules applied correctly per country pair</li>
+        <li>Registration fees and road tax formulas for every destination country</li>
+        <li>Paste any listing URL — car details fill in automatically</li>
+        <li>Compare import cost vs buying locally side by side</li>
+        <li>USA & Japan import support coming in v1.1</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="inner">
+    <div class="label">Pricing</div>
+    <h2 class="title">Start free. Upgrade when ready.</h2>
+    <p class="sub">Cancel anytime. No hidden fees.</p>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="price-tier">Free</div>
+        <div class="price-amt">€0</div>
+        <div class="price-desc">Forever free</div>
+        <div class="price-div"></div>
+        <ul class="price-feats">
+          <li>3 platforms, 2 searches</li>
+          <li>Daily digest email</li>
+          <li>Basic deal score</li>
+          <li>1 import calc/day</li>
+          <li class="no">Instant alerts</li>
+          <li class="no">All 13 platforms</li>
+        </ul>
+        <button class="btn-price" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">Get Started</button>
+      </div>
+
+      <div class="price-card featured">
+        <div class="pop-badge">Most Popular</div>
+        <div class="price-tier">Basic</div>
+        <div class="price-amt">€5.99 <span>/mo</span></div>
+        <div class="price-desc">14-day free trial · no card needed</div>
+        <div class="price-div"></div>
+        <ul class="price-feats">
+          <li>All 13 platforms</li>
+          <li>5 searches + instant alerts</li>
+          <li>Full deal score</li>
+          <li>Watchlist + price drops</li>
+          <li>10 import calcs/month</li>
+          <li class="no">Unlimited calcs</li>
+        </ul>
+        <button class="btn-price primary" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">Start Free Trial</button>
+      </div>
+
+      <div class="price-card">
+        <div class="price-tier">Pro</div>
+        <div class="price-amt">€12.99 <span>/mo</span></div>
+        <div class="price-desc">14-day free trial · no card needed</div>
+        <div class="price-div"></div>
+        <ul class="price-feats">
+          <li>Everything in Basic</li>
+          <li>Unlimited searches</li>
+          <li>Unlimited import calcs</li>
+          <li>Price history</li>
+          <li>Priority support</li>
+        </ul>
+        <button class="btn-price" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">Start Free Trial</button>
+      </div>
+
+      <div class="price-card">
+        <div class="price-tier">Dealer</div>
+        <div class="price-amt">€39 <span>/mo</span></div>
+        <div class="price-desc">For professionals</div>
+        <div class="price-div"></div>
+        <ul class="price-feats">
+          <li>Everything in Pro</li>
+          <li>3 team members</li>
+          <li>Market reports</li>
+          <li>Bulk watchlist (50+)</li>
+          <li>CSV export</li>
+        </ul>
+        <button class="btn-price" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">Get Started</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta" id="waitlist">
+  <h2>Ready to find your next car deal?</h2>
+  <p>Join the waitlist and get early access + a special launch discount.</p>
+  <div class="cta-form">
+    <input type="email" id="cta-email" placeholder="Your email address" />
+    <button class="btn-cta" onclick="submitWaitlist('cta-email','cta-success')">Get Early Access</button>
+  </div>
+  <div class="success-msg" id="cta-success" style="margin:12px auto 0;max-width:440px">🎉 You're on the list! We'll email you when we launch.</div>
+  <p class="cta-note">No spam · No credit card · Unsubscribe anytime</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">CarRadar<span>.io</span></div>
+  <p>© 2026 CarRadar.io · Made in Bulgaria 🇧🇬 · For Europe 🌍</p>
+</footer>
+
+<script>
+  function submitWaitlist(inputId, successId) {
+    const input = document.getElementById(inputId);
+    const success = document.getElementById(successId);
+    const email = input.value.trim();
+    if (!email || !email.includes('@')) {
+      input.style.outline = '2px solid #EF4444';
+      setTimeout(() => input.style.outline = '', 1500);
+      return;
+    }
+    const list = JSON.parse(localStorage.getItem('carradar_waitlist') || '[]');
+    if (!list.includes(email)) list.push(email);
+    localStorage.setItem('carradar_waitlist', JSON.stringify(list));
+    input.value = '';
+    success.style.display = 'block';
+    setTimeout(() => success.style.display = 'none', 5000);
+  }
+  document.getElementById('hero-email').addEventListener('keydown', e => { if (e.key === 'Enter') submitWaitlist('hero-email','hero-success'); });
+  document.getElementById('cta-email').addEventListener('keydown', e => { if (e.key === 'Enter') submitWaitlist('cta-email','cta-success'); });
+</script>
+</body>
+</html>
