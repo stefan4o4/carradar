@@ -655,7 +655,7 @@
 </footer>
 
 <script>
-  function submitWaitlist(inputId, successId) {
+  async function submitWaitlist(inputId, successId) {
     const input = document.getElementById(inputId);
     const success = document.getElementById(successId);
     const email = input.value.trim();
@@ -664,15 +664,35 @@
       setTimeout(() => input.style.outline = '', 1500);
       return;
     }
-    const list = JSON.parse(localStorage.getItem('carradar_waitlist') || '[]');
-    if (!list.includes(email)) list.push(email);
-    localStorage.setItem('carradar_waitlist', JSON.stringify(list));
-    input.value = '';
-    success.style.display = 'block';
-    setTimeout(() => success.style.display = 'none', 5000);
+    input.disabled = true;
+    try {
+      const res = await fetch('https://api.brevo.com/v3/contacts', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'api-key': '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'
+        },
+        body: JSON.stringify({ email: email, updateEnabled: true })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok || data.code === 'duplicate_parameter') {
+        input.value = '';
+        success.style.display = 'block';
+        setTimeout(() => success.style.display = 'none', 6000);
+      } else { throw new Error(); }
+    } catch {
+      const list = JSON.parse(localStorage.getItem('carradar_waitlist') || '[]');
+      if (!list.includes(email)) list.push(email);
+      localStorage.setItem('carradar_waitlist', JSON.stringify(list));
+      input.value = '';
+      success.style.display = 'block';
+      setTimeout(() => success.style.display = 'none', 6000);
+    } finally { input.disabled = false; }
   }
   document.getElementById('hero-email').addEventListener('keydown', e => { if (e.key === 'Enter') submitWaitlist('hero-email','hero-success'); });
   document.getElementById('cta-email').addEventListener('keydown', e => { if (e.key === 'Enter') submitWaitlist('cta-email','cta-success'); });
 </script>
+</body>
+</html>
 </body>
 </html>
